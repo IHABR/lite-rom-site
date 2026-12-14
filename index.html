@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LITE 官改 · 小米 / 红米多机型定制</title>
-  <meta name="description" content="LITE 官改：面向小米、Redmi K 与 Redmi Note 多机型的深度定制系统。217 项系统精简、KSU / Magisk 双 Root、内置高级设置与 Lite-Store。">
+  <meta name="description" content="LITE 官改：面向小米、Redmi K 与 Redmi Note 多机型的深度定制系统。217 项系统精简、KSU / SukiSU / BakaSU / Magisk 四种 Root、内置高级设置与 Lite-Store。">
   <meta name="theme-color" content="#f4f1ea">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23f4f1ea'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%231e5f4f' stroke-width='2.5' stroke-dasharray='58 18' stroke-linecap='round' transform='rotate(-90 20 20)'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%231e5f4f'/%3E%3C/svg%3E">
@@ -68,7 +68,7 @@
           </p>
           <p class="hero-desc hero-anim" style="--d:210ms">
             LITE 官改是一套基于小米与 Redmi 官方底包的定制 ROM：精简 217 项内置应用与后台上报，
-            移除 AVB 校验并内置 KSU / Magisk 双 Root；保留相机、相册、音频、振动与互联等核心体验，
+            移除 AVB 校验并内置 KSU / SukiSU Nova / BakaSU / Magisk 四种 Root；保留相机、相册、音频、振动与互联等核心体验，
             内置「高级设置」与 Lite-Store，并按机型代号与底包分别构建。
           </p>
           <div class="hero-actions hero-anim" style="--d:280ms">
@@ -81,7 +81,7 @@
           <dl class="hero-meta hero-anim" style="--d:350ms">
             <div><dt>底层</dt><dd>Android 13–17</dd></div>
             <div><dt>基座</dt><dd>HyperOS / MIUI</dd></div>
-            <div><dt>机型</dt><dd>46 款</dd></div>
+            <div><dt>机型</dt><dd>49 款</dd></div>
             <div><dt>精简</dt><dd>217 项</dd></div>
           </dl>
         </div>
@@ -132,16 +132,16 @@
             <h2>一个入口，<br>接管系统。</h2>
             <p class="suite-desc">
               「高级设置」随 ROM 内置，入口位于「设置 → 我的设备」，首页重建后也会自动补插。
-              调度中心、状态栏、显示与色彩、充电与系统开关集中在一个应用里；首次使用需在 KSU 中打开「显示系统应用」并为高级设置授权 Root，Magisk 同理。
+              调度中心、状态栏、显示与色彩、充电与系统开关集中在一个应用里；首次使用需在 KSU / SukiSU / BakaSU 中打开「显示系统应用」并为高级设置授权 Root，Magisk 同理。
             </p>
             <p class="suite-desc">
               调度中心实时显示 CPU 核心频率、负载与整机功耗，可在性能、均衡、省电三档间切换；
               温控阈值、调度器与刷新率档位支持逐项调整，重启后依然生效。
             </p>
             <p class="suite-desc">
-              11 月更新新增「色彩风格」与「屏幕调色（高级模式）」，可直接进入系统隐藏的色彩风格页调节智能色温与色彩模式，
-              并在自然 / P3 / sRGB 色域间切换、按 RGB 空间微调；刷新率新增「动态最高刷新率」与「全局强锁刷新率」两套方案，
-              185Hz 等自定义档位也能正常生效。
+              12 月更新新增「系统音量级数细化」：铃声 / 通知与闹钟 / 系统提示音由 15 级提升至 30 级，通话音量由 11 级提升至 15 级；
+              新增旁路供电与 BakaSU 内核修补，三合一状态栏加入「圆环二」与「胶囊二」样式，
+              挖孔电量环位置微调细化至 0.5dp，状态栏功耗显示与着色同步修复。
             </p>
 
             <div class="suite-groups">
@@ -163,7 +163,7 @@
               </div>
               <div class="suite-group">
                 <span class="suite-label">能源</span>
-                <p>温控三档 · 旁路供电 · 定量停充</p>
+                <p>温控三档 · 旁路供电 · 电池健康</p>
               </div>
               <div class="suite-group">
                 <span class="suite-label">系统</span>
@@ -361,7 +361,7 @@
           <h2>应用与更新，<br>收在一处。</h2>
           <p class="section-sub">
             Lite-Store 是 ROM 内置的轻量应用商店：热门榜单、多源搜索、官方更新批量下载，
-            以及模块与框架下载。安装前统一校验包名、版本与签名。
+            模块与框架下载，以及备份恢复与历史版本管理。安装前统一校验包名、版本与签名。
           </p>
           <ul class="suite-badges store-badges">
             <li>官方榜单</li>
@@ -376,35 +376,42 @@
               <span class="store-num">01</span>
               <div>
                 <h3>应用市场</h3>
-                <p>首页直接展示小米官方热门榜，支持搜索、下拉刷新、分页加载与本地缓存，不伪造下载量或排名。</p>
+                <p>首页展示小米官方热门榜（21 个热门应用），支持搜索、下拉刷新、分页加载与本地缓存；搜索聚合小米、酷安、vivo、OPPO、华为、荣耀、三星、TapTap、豌豆荚、7723、F-Droid 与应用宝，优先小米官方结果并按包名去重。</p>
               </div>
             </article>
             <article class="store-feature">
               <span class="store-num">02</span>
               <div>
-                <h3>官方更新</h3>
-                <p>对可信的小米官方系统应用使用官方更新协议批量检查更新，安装前强制校验包名、版本与签名。</p>
+                <h3>官方更新与一键更新</h3>
+                <p>对可信的小米官方系统应用使用官方更新协议批量检查更新，多源并发；安装前强制校验包名、版本与签名，小米源未收录时自动回退酷安、APKPure 等补充源，并支持一键按顺序批量更新。</p>
               </div>
             </article>
             <article class="store-feature">
               <span class="store-num">03</span>
               <div>
                 <h3>下载与安装</h3>
-                <p>统一下载目录并支持自定义且持久化，后台下载支持暂停、续传、校验与任务持久化；安装走系统安装器或可选 Root 静默安装，签名不兼容时阻止安装。</p>
+                <p>统一下载目录并支持自定义且持久化，后台下载支持暂停、续传、校验与任务持久化；安装走系统安装器或 Root 流式静默安装，默认下载完成后自动安装，安装成功后清理安装包。</p>
               </div>
             </article>
             <article class="store-feature">
               <span class="store-num">04</span>
               <div>
                 <h3>模块中心与框架下载</h3>
-                <p>模块中心收录 LSPosed 官方索引全量条目并直连开发者发布页，兼容传统 Xposed 与新版 libxposed 模块；框架下载中心提供 LSPosed 官方存档、Vector、LSPatch。</p>
+                <p>模块中心收录 LSPosed 官方索引全量条目并直连开发者发布页，显示各仓库真实图片，兼容传统 Xposed 与新版 libxposed 模块；框架下载中心提供 LSPosed 官方存档、Vector、LSPatch，区分 Magisk 包与 APK。</p>
               </div>
             </article>
             <article class="store-feature">
               <span class="store-num">05</span>
               <div>
                 <h3>安全检查与主题</h3>
-                <p>安装前展示包名、来源、签名、Native ABI 与权限变化，ABI 不匹配时阻止安装；提供 Liquid Glass 主题，可切换主题色、明暗模式、玻璃透明度与模糊程度。</p>
+                <p>安装前展示包名、来源、签名、Native ABI 与权限变化，ABI 不匹配时阻止安装，下载阶段拦截 text/html 反爬页面；提供 Liquid Glass 主题，可切换主题色、明暗模式、玻璃透明度与模糊程度。</p>
+              </div>
+            </article>
+            <article class="store-feature">
+              <span class="store-num">06</span>
+              <div>
+                <h3>更新保护与备份</h3>
+                <p>识别 LITE 官改反编译应用，更新需二次确认，一键更新自动跳过并单独标注跳过数量；支持 APK 与私有数据打包备份与恢复，应用详情页可下载历史版本并支持降级安装。</p>
               </div>
             </article>
           </div>
@@ -503,7 +510,7 @@
         </div>
         <div class="stat reveal" style="--d:120ms">
           <span class="stat-label">机型覆盖</span>
-          <strong>46 款</strong>
+          <strong>49 款</strong>
           <span class="stat-note">小米 · Redmi K · Redmi Note</span>
         </div>
         <div class="stat reveal" style="--d:180ms">
@@ -529,11 +536,11 @@
         <div class="log reveal">
           <div class="log-tabs" role="tablist" aria-label="功能日志分类">
             <button class="log-tab is-active" type="button" role="tab" aria-selected="true"
-                    aria-controls="logSystem" data-log="system">系统层<span>23</span></button>
+                    aria-controls="logSystem" data-log="system">系统层<span>31</span></button>
             <button class="log-tab" type="button" role="tab" aria-selected="false"
-                    aria-controls="logStore" data-log="store">Lite-Store<span>5</span></button>
+                    aria-controls="logStore" data-log="store">Lite-Store<span>9</span></button>
             <button class="log-tab" type="button" role="tab" aria-selected="false"
-                    aria-controls="logTools" data-log="tools">高级工具箱<span>8</span></button>
+                    aria-controls="logTools" data-log="tools">高级工具箱<span>10</span></button>
             <button class="log-tab" type="button" role="tab" aria-selected="false"
                     aria-controls="logFlash" data-log="flash">刷入须知</button>
             <button class="log-tab" type="button" role="tab" aria-selected="false"
@@ -575,7 +582,7 @@
                 <span class="log-item-num">05</span>
                 <div>
                   <h3>内置 root 并自动修补 Boot</h3>
-                  <p>支持 KernelSU（KSU）与 Magisk 两种方案，按机型识别启动镜像并自动重打包，对应安装包预置到系统内，刷完即有 root 环境。</p>
+                  <p>支持 KernelSU（KSU）、SukiSU Nova、BakaSU 与 Magisk 四种方案，按机型识别启动镜像（init_boot / boot）并自动重打包，对应安装包预置到压缩包内，刷完即有 root 环境。</p>
                 </div>
               </li>
               <li class="log-item">
@@ -645,7 +652,7 @@
                 <span class="log-item-num">15</span>
                 <div>
                   <h3>充电策略优化</h3>
-                  <p>开启智能充电与加速充电，配合高级工具箱的旁路供电、公版 PPS、定量停充使用。</p>
+                  <p>开启智能充电与加速充电；新增旁路供电（电池和性能），优先通过充电 HAL 关闭充电回路，USB 保持连接、电池电流归零，仅由适配器提供待机功耗。</p>
                 </div>
               </li>
               <li class="log-item">
@@ -687,7 +694,7 @@
                 <span class="log-item-num">21</span>
                 <div>
                   <h3>去广告与去上报</h3>
-                  <p>截断云控下发的温控/调度方案、替换去广告版广告服务、清理安全中心的采集与推荐、关闭设备注册与号码认证上报，并按 Android 版本替换改版安装器。</p>
+                  <p>截断云控下发的温控/调度方案、替换去广告版广告服务、清理安全中心的采集与推荐、关闭电信自动注册上报、移除中国移动号码认证（RegService）与系统助手（SystemHelper），并按 Android 版本替换改版安装器。</p>
                 </div>
               </li>
               <li class="log-item">
@@ -704,6 +711,62 @@
                   <p>为支持机型开启全屏 AOD 并注入 1Hz 刷新能力，指纹监视默认帧率清空；部分机型额外降低切换应用时的 CPU 下限与 GPU 唤醒开销。</p>
                 </div>
               </li>
+              <li class="log-item">
+                <span class="log-item-num">24</span>
+                <div>
+                  <h3>电池去锁容</h3>
+                  <p>清空 ODM 分区的 BAA（电池防老化）策略配置，关闭按循环次数、SOH、频繁充电等条件下压充电电压的锁容逻辑，让电池按实际可用容量工作。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">25</span>
+                <div>
+                  <h3>USB 调试免校验</h3>
+                  <p>去除 USB 调试、USB 安装、USB 调试（安全设置）的联网、小米账号与 SIM 卡校验，打开开关即可生效，无需登录账号或插入 SIM 卡。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">26</span>
+                <div>
+                  <h3>去 ramdump 与桌面预加载</h3>
+                  <p>关闭 ssr 内存转储与 rawdump 拷贝，关闭桌面预启动、预加载与预缓存，减少开机与后台资源占用。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">27</span>
+                <div>
+                  <h3>剪贴板历史放宽</h3>
+                  <p>系统剪贴板（com.miui.phrase）历史条数由 20 条提升至 5000 条，保留时间由 3 天延长至 30 天，输入法调用的剪贴板浮窗同样生效。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">28</span>
+                <div>
+                  <h3>特殊权限免等待</h3>
+                  <p>安装未知来源应用、开启无障碍等特殊权限时，安全中心不再强制 10 秒倒计时，勾选风险提示后即可直接确认。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">29</span>
+                <div>
+                  <h3>主题商店破解</h3>
+                  <p>放行 DRM 与购买校验，可免费应用付费主题与字体，详情页价格显示为 0；修复大图标应用时因默认 rights 触发的 apply failed，背屏主题跳过缺失的 rights 复制，并清理主题商店的开屏、列表与下载页广告。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">30</span>
+                <div>
+                  <h3>付费小组件破解</h3>
+                  <p>主题商店小部件详情页的「支付X米币」按钮改为直接添加，小组件选择器与桌面端同步放行付费组件，可直接添加、下载并在桌面自动开始下载，系统与主题商店不再拦截付费小部件。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">31</span>
+                <div>
+                  <h3>系统音量级数细化</h3>
+                  <p>铃声 / 通知由 15 级提升至 30 级，闹钟 / 系统提示音由 15 级提升至 30 级，通话音量由 11 级提升至 15 级；音量键每次仍只调整 1 级，媒体音量保持原生 150 级。级数写入 vendor/build.prop，并为 services.jar 的 AudioService 补上读取逻辑。</p>
+                </div>
+              </li>
             </ol>
           </div>
 
@@ -714,35 +777,63 @@
                 <span class="log-item-num">01</span>
                 <div>
                   <h3>应用市场</h3>
-                  <p>内置应用市场，首页直接展示小米官方热门榜，支持搜索、下拉刷新、分页加载与本地缓存，不伪造下载量或排名。</p>
+                  <p>首页直接展示小米官方热门榜（21 个热门应用），支持搜索、下拉刷新、分页加载与本地缓存；搜索聚合小米、酷安、vivo、OPPO、华为、荣耀、三星、TapTap、豌豆荚、7723、F-Droid 与应用宝，优先展示小米官方结果，其余来源后台补齐并按包名去重。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">02</span>
                 <div>
-                  <h3>官方更新</h3>
-                  <p>对可信的小米官方系统应用使用官方更新协议批量检查更新，安装前强制校验包名、版本与签名。</p>
+                  <h3>官方更新与一键更新</h3>
+                  <p>对可信的小米官方系统应用使用官方更新协议批量检查更新，多源并发、优先返回已有结果；安装前强制校验包名、版本与签名；小米源未收录时自动回退酷安、APKPure 等补充源；支持一键更新，按顺序批量解析并下载全部可用更新。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">03</span>
                 <div>
                   <h3>下载与安装</h3>
-                  <p>统一下载目录并支持自定义且持久化，后台下载支持暂停、续传、校验与任务持久化；安装走系统安装器或可选 Root 静默安装，签名不兼容时阻止安装。</p>
+                  <p>统一下载目录并支持自定义且持久化，后台下载支持暂停、续传、校验与任务持久化；安装走系统安装器或可选 Root 流式静默安装（规避 SELinux 拦截），默认下载完成后自动安装，安装成功后清理安装包。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">04</span>
                 <div>
                   <h3>模块中心与框架下载</h3>
-                  <p>模块中心收录 LSPosed 官方索引全量条目并直连开发者发布页，兼容传统 Xposed 与新版 libxposed 模块；框架下载中心提供 LSPosed 官方存档、Vector、LSPatch，区分 Magisk 包与 APK 并标注 Android 支持范围。</p>
+                  <p>模块中心收录 LSPosed 官方索引全量条目并直连开发者发布页，显示各仓库真实图片，兼容传统 Xposed 与新版 libxposed 模块；框架下载中心提供 LSPosed 官方存档、Vector、LSPatch，区分 Magisk 包与 APK 并标注 Android 支持范围。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">05</span>
                 <div>
                   <h3>安全检查与主题</h3>
-                  <p>安装前展示包名、来源、签名、Native ABI 与权限变化，ABI 不匹配时阻止安装；提供 Liquid Glass 主题，可切换主题色、明暗模式、玻璃透明度、模糊程度与低模糊性能模式。</p>
+                  <p>安装前展示包名、来源、签名、Native ABI 与权限变化，ABI 不匹配时阻止安装，下载阶段拦截 text/html 反爬页面；关闭明文流量并配置网络安全策略；提供 Liquid Glass 主题，可切换主题色、明暗模式、玻璃透明度、模糊程度与低模糊性能模式。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">06</span>
+                <div>
+                  <h3>更新保护</h3>
+                  <p>识别 LITE 官改反编译应用（含去广告、主题壁纸、主题商店等），点击更新需二次确认；一键更新自动跳过这些应用并单独标注跳过数量；官改应用卡片提供「永久忽略」，已安装条目显示「✓ 已安装」。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">07</span>
+                <div>
+                  <h3>应用备份与恢复</h3>
+                  <p>支持 APK 与私有数据打包备份，通过 init 挂载命名空间读取应用私有目录；恢复时校验 APK 与签名、还原数据权限；备份记录可删除。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">08</span>
+                <div>
+                  <h3>历史版本与详情</h3>
+                  <p>应用详情页提供历史版本下载，按需换取单条直链并支持降级安装；详情、模块、已安装、备份等页面全屏打开，返回后保留原标签与页面状态。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">09</span>
+                <div>
+                  <h3>首页与导航</h3>
+                  <p>首页为「LITE官改轻量商店」单行渐变标题，提供设备管理概览（型号、系统版本、SoC、Root 授权、已安装框架与安装方式，可一键重新检测）；底部 GlassNavigationBar 支持按住滑动切换，六个一级标签各自保留独立导航栈。</p>
                 </div>
               </li>
             </ol>
@@ -755,53 +846,67 @@
                 <span class="log-item-num">01</span>
                 <div>
                   <h3>设置首页默认入口</h3>
-                  <p>系统设置首页「我的设备」正下方自动插入「LITE 官改高级设置」入口，图标与工具箱一致、点击直达，首页重建后自动补插，关闭设置再打开也不会消失。</p>
+                  <p>系统设置首页「我的设备」正下方自动插入「LITE 官改高级设置」入口，图标与工具箱一致、点击直达，首页重建后自动补插；未授权 Root 时以圆角卡片提示打开 KSU / Magisk 的「显示系统应用」进行授权。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">02</span>
                 <div>
                   <h3>开机即生效</h3>
-                  <p>注入通道随系统启动加载；首次使用需在 KSU 中打开「显示系统应用」并为高级设置授权 Root，Magisk 同理。</p>
+                  <p>注入通道随系统启动加载，完全不需要 Magisk / Zygisk，无模块冲突；内置系统级保活，避免后台进程被杀导致刷新率控制失效。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">03</span>
                 <div>
                   <h3>挖孔电量环 + 亮度小太阳 + 隐藏电池图标</h3>
-                  <p>绕摄像头挖孔绘制绿色电量环（低电量转琥珀色），随亮度显示不同光芒数的小太阳，并可独立隐藏系统电池图标，直径、线宽、位置均可调。</p>
+                  <p>绕摄像头挖孔绘制绿色电量环（低电量转琥珀色），随亮度显示不同光芒数的小太阳，并可独立隐藏系统电池图标，直径、线宽、位置均可调，位置微调精细到 0.5dp。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">04</span>
                 <div>
                   <h3>温控管理（三档预设 + 自定义）</h3>
-                  <p>性能 / 均衡 / 省电三档，CPU 上限按硬件峰值 100% / 75% / 60% 取值；支持逐节点自定义，重启后依然生效。</p>
+                  <p>性能 / 均衡 / 省电三档，CPU 上限按硬件峰值 100% / 75% / 60% 取值；支持逐节点自定义，重启后依然生效；可勾选温控随调度档位联动应用。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">05</span>
+                <div>
+                  <h3>调度中心与阿权Lite 调度方案</h3>
+                  <p>查看充电状态（电池供电 / 充电中）与功耗时序；最低 / 最高频率改为可滚动列表并汇总全部可用频点；「调度档位」右侧提供阿权Lite 预设，按本机实际频点生成极致性能 / 均衡 / 省电三档，一键套用立即生效。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">06</span>
                 <div>
                   <h3>应用深度优化</h3>
                   <p>批量编译全部已安装应用提升启动速度，支持暂停 / 继续（不从头再来）与一键清除编译产物。</p>
                 </div>
               </li>
               <li class="log-item">
-                <span class="log-item-num">06</span>
-                <div>
-                  <h3>充电控制与电池健康</h3>
-                  <p>旁路供电、公版 PPS、定量停充（到设定电量自动停），并可查看电池健康度、循环次数与剩余容量。</p>
-                </div>
-              </li>
-              <li class="log-item">
                 <span class="log-item-num">07</span>
                 <div>
-                  <h3>状态栏与显示自定义</h3>
-                  <p>24 项状态栏图标开关、通知图标个数、全局高刷（含锁屏最高刷新率）、极暗模式、字体大小无级缩放、锁屏通知 / 运营商 / 扫一扫显示控制。</p>
+                  <h3>电池健康</h3>
+                  <p>查看电池健康度、循环次数与剩余容量；配合旁路供电与电池去锁容，按实际可用容量工作。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">08</span>
+                <div>
+                  <h3>状态栏与显示自定义</h3>
+                  <p>24 项状态栏图标开关、通知图标个数、全局高刷（含锁屏最高刷新率，提供动态最高刷新率与全局强锁刷新率两种方案）、极暗模式、字体大小无级缩放、三合一状态栏图标（圆环 / 胶囊 / 圆环二 / 胶囊二）。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">09</span>
+                <div>
+                  <h3>风格与显示入口</h3>
+                  <p>提供「色彩风格」入口（智能色温与色彩模式）与「屏幕调色（高级模式）」入口（自然 / P3 / sRGB 色域切换与 RGB 空间调节）。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">10</span>
                 <div>
                   <h3>其他实用开关</h3>
                   <p>控制中心 5G 开关、安全评分保持满分、关闭体验改进上报入口、广告开关集中管理、Wi-Fi 密码查看、开发者选项 / USB / 无线调试入口、一键重启系统界面、通知过滤 / 历史 / 闪光灯 / 气泡等。</p>
@@ -816,57 +921,71 @@
               <li class="log-item">
                 <span class="log-item-num">01</span>
                 <div>
+                  <h3>为什么要格式化数据</h3>
+                  <p>官方 ROM 与本 ROM 的系统应用签名、精简清单和应用状态并不一致，直接保留 data 会把官方系统应用的数据、oat/dex 缓存和旧配置带进新系统，容易出现开机卡住、应用闪退、设置或安全中心异常、签名冲突等问题。首次刷入以及跨安卓版本升级请选择 N / NO 清除数据，只有同版本升级时再选 Y / YES 保留数据。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">02</span>
+                <div>
                   <h3>解压与进入 Fastboot</h3>
                   <p>下载并解压 ROM 压缩包，手机进入 fastboot 模式。</p>
                 </div>
               </li>
               <li class="log-item">
-                <span class="log-item-num">02</span>
+                <span class="log-item-num">03</span>
                 <div>
                   <h3>安装驱动</h3>
                   <p>电脑打开压缩包内以 drive 开头的压缩包，安装驱动。</p>
                 </div>
               </li>
               <li class="log-item">
-                <span class="log-item-num">03</span>
+                <span class="log-item-num">04</span>
                 <div>
                   <h3>连接并运行脚本</h3>
                   <p>数据线连接手机，电脑打开 BAT 批处理文件。</p>
                 </div>
               </li>
               <li class="log-item">
-                <span class="log-item-num">04</span>
+                <span class="log-item-num">05</span>
                 <div>
                   <h3>选择是否保数据</h3>
                   <p>按提示选择：Y 为保数据刷入，N 为格式化刷入。第一次刷机务必选择 N（格式化刷入）。</p>
                 </div>
               </li>
               <li class="log-item">
-                <span class="log-item-num">05</span>
-                <div>
-                  <h3>选择 Root 方案</h3>
-                  <p>输入后会出现 123 选项：1 保持无 root，2 Magisk，3 KSU，按需选择。</p>
-                </div>
-              </li>
-              <li class="log-item">
                 <span class="log-item-num">06</span>
                 <div>
-                  <h3>首次开机后重装安装包</h3>
-                  <p>刷完 ROM 第一件事是开机进入系统，把压缩包里的 Magisk.apk 或 ksu.apk 拉到手机重新安装，之后即可正常使用与高级设置（KSU 需打开「显示系统应用」；KSU 与 Magisk 均需为高级设置授权 Root）。</p>
+                  <h3>选择 Root 方案</h3>
+                  <p>输入后会出现 12345 选项：1 SukiSU，2 BakaSU，3 KSU，4 Magisk，5 官方内核（无 root）。SukiSU / BakaSU 属 KSU 分支、自带 Zygisk，按需选择。</p>
                 </div>
               </li>
               <li class="log-item">
                 <span class="log-item-num">07</span>
+                <div>
+                  <h3>首次开机后重装安装包</h3>
+                  <p>刷完 ROM 第一件事是开机进入系统，把压缩包里的 Magisk.apk、KernelSU.apk、SukiSU.apk 或 BakaSU.apk 拉到手机重新安装，之后即可正常使用与高级设置（KSU / SukiSU / BakaSU 需打开「显示系统应用」并为高级设置授权）。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">08</span>
                 <div>
                   <h3>Magisk 默认是 stub</h3>
                   <p>默认开机的 Magisk 是 stub.apk，无法正常使用，这是 Magisk 的强制行为，无法修改。</p>
                 </div>
               </li>
               <li class="log-item">
-                <span class="log-item-num">08</span>
+                <span class="log-item-num">09</span>
                 <div>
-                  <h3>KSU 元模块注意事项</h3>
-                  <p>KSU 如果要使用元模块，务必提前在 KSU 中打开“隐藏 SELinux 修改”，元模块挂载会修改 SELinux 上下文导致卡二。</p>
+                  <h3>KSU 系元模块注意事项</h3>
+                  <p>KSU / SukiSU / BakaSU 如果要使用元模块，务必提前在对应管理器中打开“隐藏 SELinux 修改”，元模块挂载会修改 SELinux 上下文导致卡二。</p>
+                </div>
+              </li>
+              <li class="log-item">
+                <span class="log-item-num">10</span>
+                <div>
+                  <h3>卡刷说明</h3>
+                  <p>将卡刷包放入手机存储，在 TWRP 中选择安装该 ZIP。脚本先要求选择数据：音量上键切换 A / YES（保留数据）与 B / NO（清除数据），音量下键确认，60 秒无操作默认保留数据；随后选择内核：SukiSU / BakaSU / KernelSU / Magisk / 官方内核（仅显示包内实际存在的方案），60 秒无操作默认官方内核。选择 B / NO 时，如果卡刷包放在内部存储，清除数据会连同安装包一起删除；包内 super.img.zst 会优先用随包静态 7zzs 解压写入，失败时自动回退 recovery 自带 zstd。</p>
                 </div>
               </li>
             </ol>
@@ -880,6 +999,115 @@
           <!-- 更新日志 -->
           <div class="log-panel" id="logChangelog" role="tabpanel" aria-label="更新日志" data-panel="changelog" hidden>
             <div class="log-changelog">
+              <article class="log-release">
+                <time datetime="2026-12-14">2026-12-14</time>
+                <ul>
+                  <li>新增系统音量级数细化：铃声 / 通知由 15 级提升至 30 级，闹钟 / 系统提示音由 15 级提升至 30 级，通话音量由 11 级提升至 15 级；音量键每次仍只调整 1 级，媒体音量保持原生 150 级。级数写入 vendor/build.prop，并为 services.jar 的 AudioService 补上读取逻辑。</li>
+                  <li>状态栏功耗图标着色修复：下拉控制中心后，功耗文字跟随头部日期与系统图标的实际颜色，不再固定白色；注入库升级至 v175。</li>
+                  <li>新增旁路供电（电池和性能）：优先通过充电 HAL 的 charge_enable 关闭充电回路，USB 保持连接、电池电流归零，仅由适配器提供待机功耗；HAL 不可用时退回内核节点写入，开关状态按硬件实际状态回读。</li>
+                  <li>挖孔电量环位置微调改为 0.5dp 一档：设置页滑块共 160 档（-20~60dp），同步作用于 SystemUI 注入通道与悬浮窗兜底通道。</li>
+                  <li>状态栏功耗显示修复：取消 30W 硬上限，改为 300W 仅用于过滤异常读数；移除微安级电流误判为毫安的猜测分支，快充功率不再被截断。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-12-13">2026-12-13</time>
+                <ul>
+                  <li>修复新版高级设置请求 READ_WIFI_CREDENTIAL 后未加入 privapp 白名单，导致 system_server 启动即崩溃、卡开机动画的问题；出包时自动写入 privapp-permissions-aquan-settings.xml。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-12-12">2026-12-12</time>
+                <ul>
+                  <li>主题商店破解补全背屏主题：DRM 短路后 rights 文件不再下载，背屏主题应用会因复制 rights 失败提示“应用失败”；现跳过该复制步骤，背屏主题可直接应用成功。</li>
+                  <li>状态栏功耗字体改为与数字电量同款 MiSans / MiPro 字体（电量 500 字重、功耗 600），视觉统一且略粗；注入库升级至 v131。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-11-26">2026-11-26</time>
+                <ul>
+                  <li>新增 BakaSU 内核修补：按机型识别 init_boot / boot 并自动修补，缺少所需组件时自动跳过；BakaSU 属 KSU 分支，自带 Zygisk。</li>
+                  <li>线刷与卡刷 Root 选项统一为 1 SukiSU、2 BakaSU、3 KSU、4 Magisk、5 官方内核（无 root），SukiSU / BakaSU 标注为 KSU 分支、自带 Zygisk；BakaSU.apk 随包附带。</li>
+                  <li>新增剪贴板历史放宽：条数由 20 条提升至 5000 条，保留时间由 3 天延长至 30 天，输入法调用的剪贴板浮窗同样生效。</li>
+                  <li>新增安全中心特殊权限免等待：安装未知来源应用、开启无障碍等不再强制 10 秒倒计时。</li>
+                  <li>高级设置升级至 2.8.5（versionCode 33），注入库同步至 v118。</li>
+                  <li>三合一新增「圆环二」样式：外环显示电量，顶部显示 Wi-Fi（无 Wi-Fi 时显示 5G/4G 制式），中心显示数字电量，底部为双排信号；第一排为阶梯竖条，第二排为同宽圆点，按卡二信号点亮。</li>
+                  <li>圆环二布局调整：底部弧形开口扩大到 58°，双排信号整体下沉并与圆弧两端保留间距；内部 Wi-Fi / 5G、电量数字与信号整体下移；100% 档位放大到 1.22 倍。</li>
+                  <li>三合一新增「胶囊二」样式：上下两条边各显示一排四个信号点，上排对应卡一、下排对应卡二，上排与下排对称排列。</li>
+                  <li>胶囊二沿用胶囊的宽度预留、控制中心交接与淡入淡出逻辑，「胶囊内图标大小」调节同样生效。</li>
+                  <li>设置页「三合一样式」新增圆环二 / 胶囊二入口，预览复用注入 SystemUI 的同一份绘制源码，与实际状态栏图标一致。</li>
+                  <li>更新页 LITE 官改反编译应用改为二次确认：首次点击「更新」不发起下载，提示更新会覆盖去广告与上报修改，需再次点击「确认更新」；一键更新自动跳过并单独标注跳过数量。</li>
+                  <li>Lite-Store 升级至 V3.0（versionCode 30）。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-11-25">2026-11-25</time>
+                <ul>
+                  <li>Lite-Store 内部重构：系统更新签名与酷安匿名鉴权拆分为独立模块，重新组织命名、结构与调用流程，协议参数与输出结果保持不变；等价性校验与真实接口验证全部通过。</li>
+                  <li>应用备份与恢复上线：支持 APK 与私有数据打包备份，备份通过 init 挂载命名空间读取应用私有目录，恢复时校验 APK 与签名、还原数据权限；备份记录支持删除。</li>
+                  <li>应用详情页新增历史版本下载：按需换取单条直链并支持降级安装，游客每日 10 次配额用尽时给出明确提示。</li>
+                  <li>更新页 LITE 官改识别新增「主题壁纸」（com.android.thememanager），提示文案改为「LITE 官改反编译版 · 去广告/去反诈/主题壁纸 · 非必要勿更新」。</li>
+                  <li>高级设置升级至 2.7.9（versionCode 27）。</li>
+                  <li>调度中心充电状态修复：未充电显示「电池供电」，充电显示「充电中」；功耗时序在充电 / 电池供电切换时重新开始采样。</li>
+                  <li>调度档位频率读取修复：最低 / 最高频率选择改为可滚动列表，完整展示所有频点。</li>
+                  <li>新增「阿权Lite 调度方案」：按本机实际频点生成极致性能 / 均衡 / 省电三档，可一键套用并立即应用，原有自定义档位继续保留。</li>
+                  <li>首页与关于页状态精简；状态栏功耗图标闪烁修复（注入库 v95）；Root 拦截页文字下划线修复。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-11-24">2026-11-24</time>
+                <ul>
+                  <li>应用多任务后台显示名称统一为 Lite-Store。</li>
+                  <li>框架与模块中心改为显示对应仓库的真实图片，不再使用统一拼图图标。</li>
+                  <li>搜索修复：补齐小米搜索结果名称解析、统一各下载源请求 UA，新增相关性排序与同包名去重。</li>
+                  <li>更新检查改为多源并发：优先返回已有结果，其余来源后台补齐。</li>
+                  <li>静默安装改用 Root 流式安装，规避 SELinux 拦截；下载完成后自动静默安装，安装成功后自动清理安装包与下载记录。</li>
+                  <li>修复 HyperOS 官方系统应用更新检测遗漏；下载管理页进度走完后显示「静默安装中」。</li>
+                  <li>首页设备概览卡片改版：蓝紫渐变底色与状态胶囊替代原有淡紫方块，并增强光晕亮度与照射半径。</li>
+                  <li>更新页 LITE 官改列表补充「主题商店」，「永久忽略」按钮改为带边框样式以降低误触。</li>
+                  <li>热门应用调整为 21 个并补充钉钉，三列布局刚好铺满 7 行。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-11-20">2026-11-20</time>
+                <ul>
+                  <li>卡刷新增 root 内核选择菜单：可依次选择官方内核、Magisk、KernelSU、SukiSU Nova，仅列出包内实际存在的方案。</li>
+                  <li>高级设置升级至 2.5。</li>
+                  <li>三合一胶囊按 2:1 原比例绘制，左右端帽 + 上下直边，下缺口放四颗信号点，电量沿轮廓顺时针点亮；布局改为「左半区网络 + 右半区电量」与胶囊内图标大小同步缩放。</li>
+                  <li>状态栏按胶囊实际宽度对称预留槽位；下拉控制中心头部的胶囊按实际宽度撑开并居中绘制。</li>
+                  <li>修复状态栏功耗必须依赖网速才能显示的问题；温控随调度档位联动；高级设置加入系统级保活。</li>
+                  <li>新增 SukiSU Nova 内核修补、电池去锁容、USB 调试免校验、去 ramdump 与去桌面预加载。</li>
+                  <li>Lite-Store 升级至 V2.5（versionCode 25）；下载源国内直连改造：酷安改用官方匿名 API，F-Droid 走国内镜像，Google Play 与 APKPure 标记为需全局网络。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-11-19">2026-11-19</time>
+                <ul>
+                  <li>高级设置升级至 2.1（versionCode 3）。</li>
+                  <li>修复三合一图标在连续下拉、收起控制中心后偶发延迟约 2 秒才重新显示的问题；修复状态栏功耗图标上滑收起后延迟约 1 秒才恢复的问题。</li>
+                  <li>新增互斥保护：三合一图标与状态栏「双排信号」不能同时开启，触发时给出提示。</li>
+                </ul>
+              </article>
+
+              <article class="log-release">
+                <time datetime="2026-11-17">2026-11-17</time>
+                <ul>
+                  <li>高级设置移除「充电控制」模块：删除旁路供电、公版 PPS、定量停充的入口与页面，同时删除对应的后台服务、快捷设置磁贴及开机脚本中的充电恢复逻辑。</li>
+                  <li>高级设置启动校验提示改为与软件内一致的圆角卡片样式，文案调整为「您并未为高级设置授权 Root 权限，请打开 KSU 或 Magisk 显示系统应用为软件授权」。</li>
+                  <li>Lite-Store 首页改版：移除 HyperOS 官方更新卡片，标题改为「LITE官改轻量商店」并采用单行渐变字；新增设备管理概览，动态读取型号、系统版本、SoC、Root 授权、已安装框架与安装方式，支持一键重新检测。</li>
+                  <li>底部导航升级为自定义 GlassNavigationBar：悬浮磨砂玻璃、圆角胶囊与独立选中高亮，支持按住底栏左右滑动切换标签；六个一级标签各自保留独立导航栈。</li>
+                  <li>应用详情、模块详情、已安装详情、备份与组件补全改为全屏打开，进入时自动隐藏底栏，返回后恢复原标签与页面状态。</li>
+                  <li>「我的」页新增 LITE 官改交流群入口与 LITE 官改适配工具标识，并移除「来源与内容」区块。</li>
+                  <li>Lite-Store 性能优化：图片缓存限制为 256 项 / 64MB，复用相同半径的毛玻璃模糊滤镜，导航栏与标签区域增加重绘隔离。</li>
+                </ul>
+              </article>
+
               <article class="log-release">
                 <time datetime="2026-11-16">2026-11-16</time>
                 <ul>
@@ -949,7 +1177,7 @@
           <p class="section-index">04 / 机型</p>
           <h2>不止一台。</h2>
           <p class="section-sub">
-            同一套 LITE 官改流程，覆盖 46 款小米与 Redmi 机型。
+            同一套 LITE 官改流程，覆盖 49 款小米与 Redmi 机型。
             每台设备使用自己的官方底包、代号与线刷配置，不能跨型号混刷。
           </p>
           <ul class="suite-badges device-badges">
@@ -966,7 +1194,7 @@
                 <span class="device-kicker">XIAOMI</span>
                 <h3>小米数字 / MIX</h3>
               </div>
-              <span class="device-count">24 款</span>
+              <span class="device-count">27 款</span>
             </header>
             <ul class="device-list">
               <li>小米 11</li>
@@ -992,6 +1220,9 @@
               <li>小米 17 Pro Max</li>
               <li>小米 17 Ultra</li>
               <li>小米 17 Max</li>
+              <li>小米 18</li>
+              <li>小米 18 Pro</li>
+              <li>小米 18 Pro Max</li>
               <li>小米 MIX 4</li>
             </ul>
           </article>
@@ -1046,7 +1277,7 @@
             <div>
               <span class="current-label">CURRENT BUILD</span>
               <p class="current-name">红米 K100 Pro Max <em>songyuan</em></p>
-              <p class="current-meta">HyperOS 4.0.5.0.XGNCNXM · Android 17 · M098FE</p>
+              <p class="current-meta">HyperOS 4.0.8.0.XGNCNXM · Android 17 · M098FE</p>
             </div>
             <a class="current-link" href="#download">
               获取此版本
@@ -1098,12 +1329,12 @@
           <li class="step reveal" style="--d:240ms">
             <span class="step-num">05</span>
             <h3>选择 Root 方案</h3>
-            <p>随后出现 123 选项：<b>1</b> 保持无 root，<b>2</b> Magisk，<b>3</b> KSU，按需选择。</p>
+            <p>随后出现 12345 选项：<b>1</b> SukiSU，<b>2</b> BakaSU，<b>3</b> KSU，<b>4</b> Magisk，<b>5</b> 官方内核（无 root），按需选择。</p>
           </li>
           <li class="step reveal" style="--d:300ms">
             <span class="step-num">06</span>
             <h3>首次开机</h3>
-            <p>脚本会自动重启。进入系统后重新安装压缩包内的 Magisk.apk 或 ksu.apk。</p>
+            <p>脚本会自动重启。进入系统后重新安装压缩包内的 Magisk.apk、KernelSU.apk、SukiSU.apk 或 BakaSU.apk。</p>
           </li>
         </ol>
 
@@ -1116,9 +1347,9 @@
             </div>
           </div>
           <ol class="root-steps">
-            <li><b>重装安装包</b><span>把压缩包里的 Magisk.apk 或 ksu.apk 拉到手机重新安装。</span></li>
+            <li><b>重装安装包</b><span>把压缩包里的 Magisk.apk、KernelSU.apk、SukiSU.apk 或 BakaSU.apk 拉到手机重新安装。</span></li>
             <li><b>Magisk stub</b><span>默认开机的 stub.apk 无法正常使用，属 Magisk 强制行为，无法修改。</span></li>
-            <li><b>KSU 配置</b><span>打开「显示系统应用」并为高级设置授权；使用元模块前开启「隐藏 SELinux 修改」。</span></li>
+            <li><b>KSU 系配置</b><span>在 KSU / SukiSU / BakaSU 中打开「显示系统应用」并为高级设置授权；使用元模块前开启「隐藏 SELinux 修改」。</span></li>
           </ol>
         </aside>
       </div>
@@ -1159,10 +1390,10 @@
           <div class="download-spec">
             <div class="spec-row"><span>当前构建</span><b>Redmi K100 Pro Max</b></div>
             <div class="spec-row"><span>代号</span><b>songyuan / M098FE</b></div>
-            <div class="spec-row"><span>底包</span><b>HyperOS 4.0.5.0.XGNCNXM</b></div>
+            <div class="spec-row"><span>底包</span><b>HyperOS 4.0.8.0.XGNCNXM</b></div>
             <div class="spec-row"><span>Android</span><b>17 · API 37</b></div>
             <div class="spec-row"><span>平台</span><b>第五代骁龙 8 至尊版</b></div>
-            <div class="spec-row"><span>支持机型</span><b>46 款</b></div>
+            <div class="spec-row"><span>支持机型</span><b>49 款</b></div>
             <div class="spec-row"><span>移植版本</span><b>无 · 仅官方底包构建</b></div>
             <div class="spec-row"><span>包体</span><b>约 9.9 GB · 线刷 ZIP</b></div>
             <div class="spec-row"><span>作者</span><b>阿权Lite</b></div>
@@ -1187,7 +1418,7 @@
           </details>
           <details class="faq-item">
             <summary>ROM 自带 Root 吗？<span class="faq-icon"></span></summary>
-            <p>内置 KernelSU 与 Magisk 双方案，刷入时按 123 选项选择即可。首次开机需重新安装压缩包内的 Magisk.apk 或 ksu.apk；默认开机的 Magisk 是 stub，无法直接使用。</p>
+            <p>内置 SukiSU、BakaSU、KernelSU 与 Magisk 四种方案，刷入时按 12345 选项选择即可。首次开机需重新安装压缩包内的 Magisk.apk、KernelSU.apk、SukiSU.apk 或 BakaSU.apk；默认开机的 Magisk 是 stub，无法直接使用。</p>
           </details>
           <details class="faq-item">
             <summary>Lite-Store 是什么？<span class="faq-icon"></span></summary>
